@@ -14,6 +14,24 @@
     "github": "https://github.com/DaCameraGirl",
     "portrait": null
   },
+  "contact": {
+    "email": null,
+    "intro": "For business inquiries, engineering collaborations and career opportunities.",
+    "topics": [
+      [
+        "Business inquiries",
+        "Commissions, partnerships and questions about the studio's products."
+      ],
+      [
+        "Engineering collaborations",
+        "Software, agentic AI, DevOps and interactive projects to build together."
+      ],
+      [
+        "Career opportunities",
+        "Roles and engagements in software development, DevOps and agentic AI engineering."
+      ]
+    ]
+  },
   "categories": [
     {
       "id": "apps",
@@ -82,8 +100,8 @@
         "Web application",
         "Self-hosted on studio infrastructure"
       ],
-      "status": "Live",
-      "category": "apps"
+      "category": "apps",
+      "stage": "live"
     },
     {
       "slug": "magic-music-maker",
@@ -120,8 +138,8 @@
         "Generative AI",
         "Self-hosted on studio infrastructure"
       ],
-      "status": "Live",
-      "category": "creative"
+      "category": "creative",
+      "stage": "live"
     },
     {
       "slug": "santaops",
@@ -158,8 +176,8 @@
         "Meko shared memory",
         "Self-hosted on studio infrastructure"
       ],
-      "status": "Live",
-      "category": "ai"
+      "category": "ai",
+      "stage": "live"
     },
     {
       "slug": "shark-tooth-finder",
@@ -196,8 +214,9 @@
         "Expo and React Native",
         "Website self-hosted on studio infrastructure"
       ],
-      "status": "In development",
-      "category": "apps"
+      "category": "apps",
+      "stage": "development",
+      "status_note": "The website is published; the phone app is not yet in the App Store or on Google Play."
     }
   ]
 }
