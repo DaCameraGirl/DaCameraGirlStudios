@@ -217,6 +217,201 @@
       "category": "apps",
       "stage": "development",
       "status_note": "The website is published; the phone app is not yet in the App Store or on Google Play."
+    },
+    {
+      "slug": "century-in-review",
+      "name": "Century in Review 1926–2026",
+      "kind": "Digital museum and documentary",
+      "category": "museums",
+      "stage": "published",
+      "url": "https://dacameragirl.github.io/century-in-review/",
+      "cta": "Open Century in Review",
+      "tagline": "From Survival to Silicon.",
+      "summary": "A cinematic digital museum of a hundred years of technology, hardship, innovation and everyday life, told across eleven chapters.",
+      "body": [
+        "Century in Review tells a hundred years of human struggle, innovation and transformation across eleven chapters, from The Mechanical Age (1926–1929) to The Age of Intelligence (2020–2026), with verified milestones, credited archival photographs and original narrative.",
+        "Three films are rendered live from the content: a trailer, a five-minute guided journey and a chapter-by-chapter documentary, each with original narration and score, captions and a synchronised transcript. A time machine lets visitors pick any year, compare two eras and follow related inventions."
+      ],
+      "features": [
+        [
+          "Eleven chapters",
+          "Verified milestones and credited archival photographs from 1926 to 2026."
+        ],
+        [
+          "Three films",
+          "A trailer, a five-minute journey and a full documentary, rendered live in the browser."
+        ],
+        [
+          "Time machine",
+          "Pick any year, filter by subject and region, and compare two eras side by side."
+        ],
+        [
+          "Built for everyone",
+          "Made for schools, families, museums and people of every generation."
+        ]
+      ],
+      "stack": [
+        "Interactive website",
+        "Original narration and score",
+        "Published on GitHub Pages"
+      ],
+      "image": true
+    },
+    {
+      "slug": "retroarcade",
+      "name": "RetroArcade Grand",
+      "kind": "3D arcade and casino",
+      "category": "games",
+      "stage": "published",
+      "url": "https://dacameragirl.github.io/RetroArcade/",
+      "cta": "Enter RetroArcade Grand",
+      "tagline": "A 30-cabinet arcade, sports pavilion and casino.",
+      "summary": "A 3D arcade and sports pavilion with a walkable casino of classic and original games, played with virtual credits only.",
+      "body": [
+        "RetroArcade Grand opens into a 3D arcade and sports pavilion with thirty cabinets, and a walkable casino lounge in marble, brass and velvet under crystal chandeliers.",
+        "The casino holds classic slots, three original Grand Salon video slots with their own bonus games, and table games from Video Poker and Blackjack to Roulette and Grand Hold'em. Every game uses virtual credits; there is no real money."
+      ],
+      "features": [
+        [
+          "Thirty cabinets",
+          "A 3D arcade and sports pavilion to walk through."
+        ],
+        [
+          "Walkable casino",
+          "A detailed lounge with seated, cabinet and bonus camera views."
+        ],
+        [
+          "Original video slots",
+          "Aurora Cascade, Lantern Festival and Lucky Carousel, each with its own rules and bonus game."
+        ],
+        [
+          "Virtual credits only",
+          "No real money anywhere."
+        ]
+      ],
+      "stack": [
+        "Browser game",
+        "3D in the browser",
+        "Published on GitHub Pages"
+      ],
+      "image": true
+    },
+    {
+      "slug": "glb-factory",
+      "name": "GLB Factory",
+      "kind": "Photo-to-3D character tool",
+      "category": "creative",
+      "stage": "published",
+      "url": "https://dacameragirl.github.io/GLB_FACTORY/",
+      "cta": "Open GLB Factory",
+      "tagline": "Turn a portrait into a 3D character.",
+      "summary": "A browser tool that turns a portrait into a customizable, poseable 3D character, or breeds creatures in a Mutation Lab, and exports a .glb file.",
+      "body": [
+        "GLB Factory turns an uploaded portrait into a customizable 3D character and exports it as a poseable .glb file with PBR materials and an organized mesh hierarchy.",
+        "Its Mutation Lab generates creature specimens, collects rare mutations and breeds two parents into offspring. Human and fantasy characters export with a standard 41-bone rig."
+      ],
+      "features": [
+        [
+          "Create from a photo",
+          "Upload a portrait, build an avatar, customize it and export."
+        ],
+        [
+          "Mutation Lab",
+          "Generate specimens, collect mutations and breed offspring."
+        ],
+        [
+          "Ready to animate",
+          "A 41-bone humanoid rig, and real geometry and clips for 22 animal presets."
+        ],
+        [
+          "Standard .glb export",
+          "PBR materials for use in other 3D tools and engines."
+        ]
+      ],
+      "stack": [
+        "Three.js",
+        "React and Vite",
+        "Published on GitHub Pages"
+      ],
+      "image": true
+    },
+    {
+      "slug": "primal-kingdom",
+      "name": "Primal Kingdom: The Crimson Awakening",
+      "kind": "Cinematic action-adventure",
+      "category": "games",
+      "stage": "development",
+      "image_note": "Development build",
+      "tagline": "A cinematic third-person gorilla action-adventure.",
+      "summary": "An original third-person action-adventure following a gorilla hero across a kingdom of islands and guardians.",
+      "status_note": "In development. Images are from a development build.",
+      "body": [
+        "Primal Kingdom: The Crimson Awakening is an original, cinematic third-person action-adventure. A gorilla hero crosses a kingdom of islands and faces its guardians.",
+        "Visual production centres on a realistic hero character, with groomed fur, facial expression and knuckle-walking animation, and on the world's landscapes."
+      ],
+      "features": [
+        [
+          "Hero character",
+          "A detailed gorilla hero with groomed fur and expressive face."
+        ],
+        [
+          "A kingdom of islands",
+          "Distinct regions with their own guardians."
+        ],
+        [
+          "Cinematic direction",
+          "Third-person action framed like film."
+        ],
+        [
+          "Expressive animation",
+          "Knuckle-walking movement and facial expression in production."
+        ]
+      ],
+      "stack": [
+        "Blender",
+        "Game engine work in progress",
+        "In development"
+      ],
+      "image": true
+    },
+    {
+      "slug": "cheetahcloud",
+      "name": "CheetahCloud",
+      "kind": "Self-hosted application platform",
+      "category": "devops",
+      "stage": "live",
+      "image_note": "Platform overview",
+      "tagline": "Your hardware. Your cloud. Your rules.",
+      "summary": "A self-hosted platform that builds and runs apps from GitHub on the studio's own machines, with health checks, verified backups and one-click rollback.",
+      "status_note": "In production for the studio's own websites. A private platform, not offered as a public service.",
+      "body": [
+        "CheetahCloud is the studio's self-hosted application platform, inspired by hosted platforms such as Render and Railway. It builds and runs the studio's apps and websites from GitHub on the studio's own hardware.",
+        "Deployments are promoted only after a health check, with version history and one-click rollback. Applications run isolated from one another with their own resource limits, backups are verified right after they are made, and every domain change is a plan the owner approves before it is applied."
+      ],
+      "features": [
+        [
+          "Deploy and roll back",
+          "Builds from GitHub, health-checked promotion and one-click rollback."
+        ],
+        [
+          "Isolated applications",
+          "Each application runs in its own container with its own resource limits."
+        ],
+        [
+          "Verified backups",
+          "Daily backups, checked right after they are made."
+        ],
+        [
+          "Owner-approved domains",
+          "Every domain change is a plan the owner approves."
+        ]
+      ],
+      "stack": [
+        "Python",
+        "Containers",
+        "GitHub and Cloudflare integration"
+      ],
+      "image": true
     }
   ]
 }
