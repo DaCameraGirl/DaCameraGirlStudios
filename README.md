@@ -1,12 +1,12 @@
-# DaCameraGirl Software Studios
+# DaCameraGirl Studios
 
-The website at [dacameragirlstudios.com](https://dacameragirlstudios.com): the studio's homepage and its project showcases.
+The website at [dacameragirlstudios.com](https://dacameragirlstudios.com): the studio homepage, the founder page, project case studies, and the privacy and terms pages.
 
 This repository holds only the public website: plain HTML, CSS and images, with no trackers, web fonts or third-party requests.
 
 ## Editing
 
-1. Change `tools/projects.json` (project text), `tools/build.py` (page structure) or `assets/`.
+1. Change `tools/projects.json` (founder, categories and project text; a new approved release is one entry there), `tools/build.py` (page structure) or `assets/`.
 2. Run `python tools/build.py` to regenerate the pages, then `python tools/check.py`.
 3. Commit the generated pages with the change. CI runs the same check.
 
@@ -14,4 +14,4 @@ Only projects approved for publication may be linked. `tools/approved-hosts.txt`
 
 ## License
 
-Copyright 2026 DaCameraGirl Software Studios. All rights reserved. The project names, screenshots and text are not licensed for reuse.
+Copyright 2026 Angela Hudson Nelson (DaCameraGirl Studios). All rights reserved. The project names, screenshots and text are not licensed for reuse.

@@ -1,5 +1,52 @@
 {
-  "_comment": "Only projects approved for publication may appear here. Their hosts are in tools/approved-hosts.txt, and the hosting platform checks every link again before each deploy.",
+  "_comment": "Site content. To add an approved release: add it to projects with an existing category id, add its host to tools/approved-hosts.txt, add screenshots, then run python tools/build.py. Only projects approved for publication may appear; the hosting platform checks every link again before each deploy.",
+  "founder": {
+    "name": "Angela Hudson Nelson",
+    "title": "Founder & Creator",
+    "studio": "DaCameraGirl Studios",
+    "focus": [
+      "Software Development",
+      "DevOps",
+      "Agentic AI Engineering",
+      "Game Development",
+      "Interactive Digital Experiences"
+    ],
+    "github": "https://github.com/DaCameraGirl",
+    "portrait": null
+  },
+  "categories": [
+    {
+      "id": "apps",
+      "title": "Software & consumer applications",
+      "text": "Web and mobile products for everyday life, designed to be fast, clear and respectful of the people who use them."
+    },
+    {
+      "id": "ai",
+      "title": "Artificial intelligence & intelligent systems",
+      "text": "Agentic AI, cooperating agents with shared memory, and machine learning built into real products."
+    },
+    {
+      "id": "games",
+      "title": "Game development & immersive 3D",
+      "text": "Games and interactive 3D worlds, from first prototype to playable release."
+    },
+    {
+      "id": "museums",
+      "title": "Educational museums & documentaries",
+      "text": "Interactive exhibits and documentary experiences that make knowledge explorable."
+    },
+    {
+      "id": "devops",
+      "title": "DevOps, infrastructure & deployment",
+      "text": "Self-hosted platforms, automated testing and release pipelines, monitoring, backups and rollback.",
+      "note": "Behind every live release on this site"
+    },
+    {
+      "id": "creative",
+      "title": "Creative technology & multimedia",
+      "text": "Tools and productions that bring together music, imagery, film and code."
+    }
+  ],
   "projects": [
     {
       "slug": "marisela-market",
@@ -35,7 +82,8 @@
         "Web application",
         "Self-hosted on studio infrastructure"
       ],
-      "status": "Live"
+      "status": "Live",
+      "category": "apps"
     },
     {
       "slug": "magic-music-maker",
@@ -72,7 +120,8 @@
         "Generative AI",
         "Self-hosted on studio infrastructure"
       ],
-      "status": "Live"
+      "status": "Live",
+      "category": "creative"
     },
     {
       "slug": "santaops",
@@ -109,7 +158,8 @@
         "Meko shared memory",
         "Self-hosted on studio infrastructure"
       ],
-      "status": "Live"
+      "status": "Live",
+      "category": "ai"
     },
     {
       "slug": "shark-tooth-finder",
@@ -146,7 +196,8 @@
         "Expo and React Native",
         "Website self-hosted on studio infrastructure"
       ],
-      "status": "In development"
+      "status": "In development",
+      "category": "apps"
     }
   ]
 }
