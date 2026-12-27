@@ -1,0 +1,152 @@
+{
+  "_comment": "Only projects approved for publication may appear here. Their hosts are in tools/approved-hosts.txt, and the hosting platform checks every link again before each deploy.",
+  "projects": [
+    {
+      "slug": "marisela-market",
+      "name": "Marisela’s Market",
+      "kind": "Family web app",
+      "url": "https://mariselasmarket.com/",
+      "cta": "Visit mariselasmarket.com",
+      "tagline": "Feeding your family with love. Saving with intelligence.",
+      "summary": "Family meal planning, pantry organization and verified local grocery offers in one household app.",
+      "body": [
+        "Marisela’s Market turns a week of family meals into a grocery list that knows what is already in the pantry. A guided setup takes about five minutes, and every answer stays editable.",
+        "BasketScout compares verified local grocery offers, so families can see where their list costs less. Household data stays saved, and it can always be exported or deleted."
+      ],
+      "features": [
+        [
+          "Weekly meal planner",
+          "Plan the week’s meals for the whole household."
+        ],
+        [
+          "Pantry and grocery list",
+          "Lists built around what the household already has."
+        ],
+        [
+          "BasketScout",
+          "Comparisons built on verified local grocery offers."
+        ],
+        [
+          "Your data, your choice",
+          "Household data can always be exported or deleted."
+        ]
+      ],
+      "stack": [
+        "Web application",
+        "Self-hosted on studio infrastructure"
+      ],
+      "status": "Live"
+    },
+    {
+      "slug": "magic-music-maker",
+      "name": "Magic Music Maker",
+      "kind": "Creative AI tool",
+      "url": "https://music.compassultra.com/",
+      "cta": "Open Magic Music Maker",
+      "tagline": "Make a song from the sounds in your head.",
+      "summary": "Choose genres, artists, lyrics, instruments and mood, and the lab turns your ingredients into a finished song concept.",
+      "body": [
+        "Magic Music Maker guides anyone through an original song in six steps: genres, artists, lyrics, instruments, sound and creation, one decision at a time.",
+        "The lab turns those ingredients into a finished song concept with cover art, takes, and a recipe you can save and come back to."
+      ],
+      "features": [
+        [
+          "Six guided steps",
+          "Genres, artists, lyrics, instruments, sound and creation."
+        ],
+        [
+          "Cover art and takes",
+          "Each song concept arrives with its own artwork and takes."
+        ],
+        [
+          "Saved recipes",
+          "The ingredients behind every song are kept, ready to revisit."
+        ],
+        [
+          "Library and gallery",
+          "Finished work collects in a personal library and gallery."
+        ]
+      ],
+      "stack": [
+        "Next.js web application",
+        "Generative AI",
+        "Self-hosted on studio infrastructure"
+      ],
+      "status": "Live"
+    },
+    {
+      "slug": "santaops",
+      "name": "SantaOps",
+      "kind": "Multi-agent AI",
+      "url": "https://santaops.compassultra.com/",
+      "cta": "Open SantaOps",
+      "tagline": "The North Pole Intelligence Command Center.",
+      "summary": "Eight cooperating AI agents run Christmas Eve logistics on one shared, persistent context.",
+      "body": [
+        "SantaOps is a multi-agent operations center for Christmas Eve. Eight agents, from Santa Commander to Sleigh Logistics, Weather Intelligence and Audit & Compliance, plan gifts, production, routes and safety.",
+        "Instead of passing long histories to each other, the agents coordinate through one shared, persistent memory in Meko. Recorded missions replay so anyone can watch eight agents work through a disruption, step by step."
+      ],
+      "features": [
+        [
+          "Eight cooperating agents",
+          "Gift intelligence, workshop operations, sleigh logistics, weather, memory and compliance."
+        ],
+        [
+          "Shared memory",
+          "Agents coordinate through one persistent context instead of copying histories."
+        ],
+        [
+          "Global delivery theatre",
+          "A live map of routes, reroutes and hazards as missions play out."
+        ],
+        [
+          "Replayable missions",
+          "Recorded scenarios such as conflicting weather reports or an agent failure."
+        ]
+      ],
+      "stack": [
+        "Multi-agent AI",
+        "Meko shared memory",
+        "Self-hosted on studio infrastructure"
+      ],
+      "status": "Live"
+    },
+    {
+      "slug": "shark-tooth-finder",
+      "name": "Shark Tooth Finder",
+      "kind": "Mobile app · In development",
+      "url": "https://sharktoothfinder.compassultra.com/",
+      "cta": "Visit the Shark Tooth Finder website",
+      "tagline": "Spot the tooth among the shells.",
+      "summary": "A phone app that marks things on the sand that look like fossil shark teeth, so you know where to look closer.",
+      "body": [
+        "Shark Tooth Finder looks at the sand with your phone’s camera and marks things that look like fossil shark teeth. Then you decide. It works offline, right on the beach.",
+        "It is still being built and is not yet in the App Store or on Google Play. Its website explains how it works and how your finds are kept."
+      ],
+      "features": [
+        [
+          "Camera scanning",
+          "Point the phone at the sand and see likely teeth marked."
+        ],
+        [
+          "Works offline",
+          "Ready to use without a connection."
+        ],
+        [
+          "You decide",
+          "The app suggests; you confirm what is really a tooth."
+        ],
+        [
+          "My finds",
+          "Keep a collection of your finds, with backup."
+        ]
+      ],
+      "stack": [
+        "iOS and Android app",
+        "Expo and React Native",
+        "Website self-hosted on studio infrastructure"
+      ],
+      "status": "In development"
+    }
+  ]
+}
