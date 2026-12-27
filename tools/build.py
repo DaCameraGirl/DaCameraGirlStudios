@@ -18,6 +18,10 @@ e = html.escape
 DATA = json.load(open(os.path.join(ROOT, "tools", "projects.json"), encoding="utf-8"))
 PROJECTS, CATS, F = DATA["projects"], DATA["categories"], DATA["founder"]
 CAT = {c["id"]: c for c in CATS}
+CONTACT = DATA.get("contact") or {}
+STAGES = {"live": "Live product", "published": "Published experience",
+          "development": "In development", "upcoming": "Upcoming release"}
+EXTRA = False  # True when private preview projects are merged in (never in production)
 DESC = (f"{NAME} is the software and creative technology studio of {F['name']}: consumer applications, "
         "agentic AI, games, interactive experiences and the infrastructure that runs them.")
 
@@ -27,6 +31,10 @@ LOGO = ('<svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="fal
 GH = ('<svg class="gh" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>')
 
 PREVIEW = False
+
+
+def stage(p):
+    return STAGES[p["stage"]]
 CUR = "/"  # path of the page being rendered
 
 
@@ -82,6 +90,7 @@ def page(path, title, desc, body, og_image="/assets/img/og.png"):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+{'<div class="ribbon">Private preview, not public. Projects marked &ldquo;Private preview&rdquo; are not approved for publication.</div>' if EXTRA else ''}
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="{u('/')}" aria-label="{NAME}, home">{LOGO}{wordmark()}</a>
@@ -112,6 +121,9 @@ def page(path, title, desc, body, og_image="/assets/img/og.png"):
 
 def shot(p, cls="shot", eager=False, sizes="(min-width: 1100px) 640px, 92vw"):
     s = p["slug"]
+    if p.get("image") is False:
+        return (f'<figure class="{cls} ph" aria-hidden="true">{LOGO}<span>{e(CAT[p["category"]]["title"])}</span>'
+                f'<span class="ph-note">{e(p.get("image_note", "Screenshot to come"))}</span></figure>')
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<figure class="{cls}"><img src="{u("/assets/img/" + s + "-1440.webp")}" '
             f'srcset="{u("/assets/img/" + s + "-720.webp")} 720w, {u("/assets/img/" + s + "-1440.webp")} 1440w" '
@@ -121,8 +133,10 @@ def shot(p, cls="shot", eager=False, sizes="(min-width: 1100px) 640px, 92vw"):
 def portrait(big=False):
     cls = "portrait big" if big else "portrait"
     if F.get("portrait"):
-        return (f'<figure class="{cls}"><img src="{u(F["portrait"])}" width="800" height="1000" '
-                f'alt="Portrait of {e(F["name"])}"></figure>')
+        small = F["portrait"].replace("-800.", "-400.")
+        return (f'<figure class="{cls}"><img src="{u(F["portrait"])}" srcset="{u(small)} 400w, {u(F["portrait"])} 800w" '
+                f'sizes="(min-width: 900px) 380px, 260px" width="800" height="1000" '
+                f'alt="Portrait of {e(F["name"])}, {e(F["title"])}, {NAME}"></figure>')
     # Placeholder frame until Angela provides and approves a photograph.
     return f'<figure class="{cls} placeholder" aria-hidden="true"><span class="mono">AHN</span></figure>'
 
@@ -139,16 +153,52 @@ def capabilities():
 
 
 def gallery():
-    """One grid, ordered by category; each tile names its category. Empty categories simply have no tiles."""
-    order = {c["id"]: i for i, c in enumerate(CATS)}
-    tiles = "".join(f"""
+    """Grouped by the six capability categories, in their order; categories without projects are skipped."""
+    out = []
+    for c in CATS:
+        ps = [p for p in PROJECTS if p["category"] == c["id"]]
+        if not ps:
+            continue
+        tiles = "".join(f"""
       <a class="tile" href="{u('/projects/' + p['slug'] + '/')}">
-        {shot(p, cls='tile-shot', sizes='(min-width: 900px) 580px, 92vw')}
-        <span class="tile-body"><span class="kicker">{e(CAT[p['category']]['title'])}</span><span class="tile-name">{e(p['name'])}</span>
-        <span class="tile-kind">{e(p['kind'])}</span>
+        {shot(p, cls='tile-shot', sizes='(min-width: 900px) 400px, 92vw')}
+        <span class="tile-body"><span class="badges"><span class="stage st-{p['stage']}">{e(stage(p))}</span>{'<span class="stage st-preview">Private preview</span>' if p.get('preview') else ''}</span>
+        <span class="tile-name">{e(p['name'])}</span><span class="tile-kind">{e(p['kind'])}</span>
         <span class="tile-text">{e(p['summary'])}</span><span class="tile-more">Case study <span aria-hidden="true">&rarr;</span></span></span>
-      </a>""" for p in sorted(PROJECTS, key=lambda p: order[p["category"]]))
-    return f'<div class="tiles">{tiles}</div>'
+      </a>""" for p in ps)
+        out.append(f'<div class="gal-group"><h3 class="gal-title">{e(c["title"])}</h3><div class="tiles">{tiles}</div></div>')
+    return "".join(out)
+
+
+def facts():
+    """Every figure is counted from the project inventory; stages with no projects are left out."""
+    names = {"live": ("live product", "live products"), "published": ("published experience", "published experiences"),
+             "development": ("project in development", "projects in development"),
+             "upcoming": ("upcoming release", "upcoming releases")}
+    items = [(len(PROJECTS), "project" if len(PROJECTS) == 1 else "projects")]
+    for k in STAGES:
+        n = sum(1 for p in PROJECTS if p["stage"] == k)
+        if n:
+            items.append((n, names[k][n != 1]))
+    used = len({p["category"] for p in PROJECTS})
+    items.append((used, "area of practice" if used == 1 else "areas of practice"))
+    return "".join(f"<div><strong>{n}</strong><span>{t}</span></div>" for n, t in items)
+
+
+def contact_section():
+    email = CONTACT.get("email")
+    reach = (f'<a class="btn gold" href="mailto:{e(email)}">{e(email)}</a>' if email else
+             f'<a class="btn gold" href="{F["github"]}">{GH} Contact through GitHub</a>')
+    cards = "".join(f'<div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in CONTACT.get("topics", []))
+    return f"""
+<section id="contact" class="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="section-head light"><p class="eyebrow">Contact</p><h2 id="contact-h">Work with the studio</h2>
+    <p class="sub light">{e(CONTACT.get("intro", ""))}</p></div>
+    <div class="three contact-grid">{cards}</div>
+    <div class="actions">{reach}</div>
+  </div>
+</section>"""
 
 
 def home():
@@ -169,12 +219,7 @@ def home():
       <div class="stack s1">{shot(featured[0], cls="mini", eager=True)}</div>
     </div>
   </div>
-  <div class="wrap facts">
-    <div><strong>{len(PROJECTS)}</strong><span>public projects</span></div>
-    <div><strong>{sum(1 for p in PROJECTS if p['status'] == 'Live')}</strong><span>live applications</span></div>
-    <div><strong>{len(CATS)}</strong><span>areas of practice</span></div>
-    <div><strong>0</strong><span>third-party trackers</span></div>
-  </div>
+  <div class="wrap facts">{facts()}</div>
 </section>
 
 <section class="founder-intro" aria-labelledby="founder-h">
@@ -193,7 +238,7 @@ def home():
 <section id="work" class="work">
   <div class="wrap">
     <div class="section-head"><p class="eyebrow dark">Selected work</p><h2>Project gallery</h2>
-    <p class="sub">Public releases, grouped by area. Each opens a case study with a link to the live product.</p></div>
+    <p class="sub">Grouped by area of practice. Each opens a case study with its current release stage.</p></div>
     {gallery()}
   </div>
 </section>
@@ -212,6 +257,7 @@ def home():
     <div><h3>Tested before release</h3><p>Every change passes automated checks before it ships, and releases are checked live after deployment.</p></div>
   </div>
 </section>
+{contact_section()}
 """
     return page("/", NAME, DESC, body)
 
@@ -257,6 +303,7 @@ def founder():
   </div>
 </section>
 """
+    body += contact_section()
     return page("/founder/", f"{F['name']}, {F['title']}", f"Meet {F['name']}, founder and creator of {NAME}.", body)
 
 
@@ -272,7 +319,7 @@ def project(p, i):
     <p class="eyebrow">{e(CAT[p["category"]]["title"])}</p>
     <h1>{e(p["name"])}</h1>
     <p class="lede">{e(p["tagline"])}</p>
-    <div class="actions"><a class="btn gold" href="{p['url']}">{e(p['cta'])}</a><span class="status">{e(p["status"])}</span></div>
+    <div class="actions">{f'<a class="btn gold" href="{p["url"]}">{e(p["cta"])}</a>' if p.get("url") else ''}<span class="status">{e(stage(p))}</span>{'<span class="status preview">Private preview</span>' if p.get("preview") else ''}</div>
   </div>
   <div class="wrap">{shot(p, cls="case-shot", eager=True, sizes="(min-width: 1230px) 1180px, 94vw")}</div>
 </section>
@@ -280,8 +327,8 @@ def project(p, i):
   <div class="wrap case-grid">
     <div class="prose"><h2>Overview</h2>{paras}</div>
     <aside class="meta"><p class="label">Type</p><p>{e(p["kind"])}</p><p class="label">Built with</p><ul>{stack}</ul>
-      <p class="label">Status</p><p>{e(p["status"])}</p>
-      <p class="label">Visit</p><p><a href="{p['url']}">{e(p['url'].split('//')[1].rstrip('/'))}</a></p>
+      <p class="label">Release stage</p><p>{e(stage(p))}{('<br><span class="note">' + e(p["status_note"]) + '</span>') if p.get("status_note") else ''}</p>
+      {f'<p class="label">Visit</p><p><a href="{p["url"]}">{e(p["url"].split("//")[1].rstrip("/"))}</a></p>' if p.get("url") else ''}
       <p class="label">Created by</p><p><a href="{u('/founder/')}">{e(F['name'])}</a></p></aside>
   </div>
   <div class="wrap"><h2 class="feat-title">Highlights</h2><ul class="feats">{feats}</ul></div>
@@ -337,13 +384,17 @@ def build(out):
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
-    write("index.html", home())
-    write("founder/index.html", founder())
-    write("privacy/index.html", privacy())
-    write("terms/index.html", terms())
+    def at(path, fn, *args):
+        global CUR
+        CUR = path  # the body is rendered before page() runs, so set the page's path first
+        return fn(*args)
+    write("index.html", at("/", home))
+    write("founder/index.html", at("/founder/", founder))
+    write("privacy/index.html", at("/privacy/", privacy))
+    write("terms/index.html", at("/terms/", terms))
     for i, p in enumerate(PROJECTS):
-        write(f"projects/{p['slug']}/index.html", project(p, i))
-    write("404.html", not_found())
+        write(f"projects/{p['slug']}/index.html", at(f"/projects/{p['slug']}/", project, p, i))
+    write("404.html", at("/404.html", not_found))
     urls = ["/", "/founder/"] + [f"/projects/{p['slug']}/" for p in PROJECTS] + ["/privacy/", "/terms/"]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE}{x}</loc></url>\n" for x in urls) + "</urlset>\n")
@@ -351,12 +402,23 @@ def build(out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "--preview":
+    if len(sys.argv) in (3, 4) and sys.argv[1] == "--preview":
+        # python tools/build.py --preview DIR [EXTRA.json]: EXTRA holds private preview projects kept outside
+        # this public repository; their images sit in an img/ folder beside it.
         PREVIEW = True
         out = os.path.abspath(sys.argv[2])
         if os.path.exists(out):
             shutil.rmtree(out)
         shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(out, "assets"))
+        if len(sys.argv) == 4:
+            EXTRA = True
+            extra = json.load(open(sys.argv[3], encoding="utf-8"))["projects"]
+            for x in extra:
+                x["preview"] = True
+            PROJECTS.extend(extra)
+            img = os.path.join(os.path.dirname(os.path.abspath(sys.argv[3])), "img")
+            for f in os.listdir(img) if os.path.isdir(img) else []:
+                shutil.copy(os.path.join(img, f), os.path.join(out, "assets", "img", f))
         shutil.copy(os.path.join(ROOT, "favicon.svg"), out)
         print("preview:", build(out), "pages in", out)
     else:
