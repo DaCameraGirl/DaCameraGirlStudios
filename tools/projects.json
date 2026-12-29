@@ -299,39 +299,40 @@
     {
       "slug": "glb-factory",
       "name": "GLB Factory",
-      "kind": "Photo-to-3D character tool",
+      "kind": "Proprietary 3D character & asset studio",
       "category": "creative",
       "stage": "published",
-      "url": "https://dacameragirl.github.io/GLB_FACTORY/",
-      "cta": "Open GLB Factory",
-      "tagline": "Turn a portrait into a 3D character.",
-      "summary": "A browser tool that turns a portrait into a customizable, poseable 3D character, or breeds creatures in a Mutation Lab, and exports a .glb file.",
+      "url": "https://dacameragirl.github.io/GLB-Factory-Showcase/",
+      "cta": "View GLB Factory Showcase",
+      "tagline": "Proprietary 3D character creation and asset production software.",
+      "summary": "A proprietary DaCameraGirl Studios 3D character and creature studio with photo-to-3D creation, skeletal rigging, facial expressions, Mutation Lab breeding, animation previews, and validated .glb exports.",
       "body": [
-        "GLB Factory turns an uploaded portrait into a customizable 3D character and exports it as a poseable .glb file with PBR materials and an organized mesh hierarchy.",
-        "Its Mutation Lab generates creature specimens, collects rare mutations and breeds two parents into offspring. Human and fantasy characters export with a standard 41-bone rig."
+        "GLB Factory is proprietary commercial 3D character creation and asset production software developed by DaCameraGirl Studios. It turns portraits and stylized concepts into customizable, rigged, animated .glb assets with PBR materials and clean mesh hierarchies.",
+        "The studio combines photo-to-3D character creation (processed locally for privacy), a 41-bone humanoid rig with facial expressions, an Animation Studio, local project management, and a Mutation Lab covering 22 animated procedural creature presets. Exports are verified in Three.js, Blender 5.1, and Godot 4.6 (Unreal and Unity untested).",
+        "Source code and production pipelines remain private. Visit the public showcase for approved promotional materials, documentation, and procedural demonstrations."
       ],
       "features": [
         [
-          "Create from a photo",
-          "Upload a portrait, build an avatar, customize it and export."
+          "Photo-to-3D & customization",
+          "Build customizable human and fantasy characters from portraits with local browser privacy."
         ],
         [
-          "Mutation Lab",
-          "Generate specimens, collect mutations and breed offspring."
+          "Skeletal rigging & expressions",
+          "Standard 41-bone humanoid rig with finger chains, opposable thumbs, 14 core clips, and facial morph targets."
         ],
         [
-          "Ready to animate",
-          "A 41-bone humanoid rig, and real geometry and clips for 22 animal presets."
+          "Creature generation & animation",
+          "Mutation Lab with 22 stylized animated creature presets, mutation breeding, and interactive animation previews."
         ],
         [
-          "Standard .glb export",
-          "PBR materials for use in other 3D tools and engines."
+          "Validated .glb export compatibility",
+          "PBR .glb exports verified in Three.js, Blender 5.1, and Godot 4.6; built-in validation and repair tools."
         ]
       ],
       "stack": [
-        "Three.js",
-        "React and Vite",
-        "Published on GitHub Pages"
+        "Proprietary commercial software",
+        "Three.js, React & Vite",
+        "Desktop packaging in progress (Windows)"
       ],
       "image": true
     },
