@@ -328,7 +328,7 @@ def project(p, i):
     <div class="prose"><h2>Overview</h2>{paras}</div>
     <aside class="meta"><p class="label">Type</p><p>{e(p["kind"])}</p><p class="label">Built with</p><ul>{stack}</ul>
       <p class="label">Release stage</p><p>{e(stage(p))}{('<br><span class="note">' + e(p["status_note"]) + '</span>') if p.get("status_note") else ''}</p>
-      {f'<p class="label">Visit</p><p><a href="{p["url"]}">{e(p["url"].split("//")[1].rstrip("/"))}</a></p>' if p.get("url") else ''}
+      {f'<p class="label">Visit</p><p><a href="{p["url"]}">{e(p["url"].split("//")[1].rstrip("/")).replace(".", ".<wbr>")}</a></p>' if p.get("url") else ''}
       <p class="label">Created by</p><p><a href="{u('/founder/')}">{e(F['name'])}</a></p></aside>
   </div>
   <div class="wrap"><h2 class="feat-title">Highlights</h2><ul class="feats">{feats}</ul></div>

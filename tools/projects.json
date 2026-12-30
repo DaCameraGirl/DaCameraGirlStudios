@@ -413,6 +413,96 @@
         "GitHub and Cloudflare integration"
       ],
       "image": true
+    },
+    {
+      "slug": "cheetah-local",
+      "name": "Cheetah Local",
+      "kind": "Desktop assistant for Windows",
+      "category": "ai",
+      "stage": "development",
+      "status_note": "Private. Not available for download.",
+      "url": "https://cheetah.dacameragirlstudios.com/",
+      "cta": "View the Cheetah Local page",
+      "tagline": "A private assistant that runs on your own GPU.",
+      "summary": "A private desktop assistant that works through real tasks with tools and ties every claim in its reports to evidence.",
+      "body": [
+        "Cheetah Local chats with you, works through real tasks with tools, and ties every claim in its reports to evidence from a tool run. Anything it did not run is listed as not checked.",
+        "The desktop app runs on your PC with no web server and no open port. Cloud models stay off until you turn them on and add your own key.",
+        "The picture shows the desktop app in demo mode, with a simulated reply."
+      ],
+      "features": [
+        [
+          "Local first",
+          "Models run on your own GPU."
+        ],
+        [
+          "Evidence, not guesses",
+          "Reports separate what was checked from what was not."
+        ],
+        [
+          "You approve",
+          "It asks before anything that writes, runs, deletes or sends data out."
+        ],
+        [
+          "Your files, previewed",
+          "Images, video, documents and 3D models open inside the app."
+        ],
+        [
+          "Voice when you want it",
+          "Push to talk, or a spoken back and forth, with speech recognition on your PC."
+        ],
+        [
+          "A record you can check",
+          "An audit log shows what it did and makes later changes to the log detectable."
+        ]
+      ],
+      "stack": [
+        "Windows desktop app",
+        "AI models on your own GPU",
+        "Speech recognition on your PC"
+      ],
+      "image": true
+    },
+    {
+      "slug": "reporoulette",
+      "name": "RepoRoulette",
+      "kind": "Creator studio",
+      "category": "creative",
+      "stage": "development",
+      "status_note": "Private.",
+      "url": "https://reporoulette.dacameragirlstudios.com/",
+      "cta": "View the RepoRoulette page",
+      "tagline": "60 minutes. A new repo. Zero boring.",
+      "summary": "A creator studio that turns a catalog of public DaCameraGirl applications into short episodes, each reviewed by a person.",
+      "body": [
+        "RepoRoulette turns a catalog of public DaCameraGirl applications into short episodes. It checks each application before featuring it and sets aside any that do not pass.",
+        "Episodes are drafts until a person reviews them. Nothing is posted automatically.",
+        "The picture shows Passport Solitaire, the application in the first episode."
+      ],
+      "features": [
+        [
+          "Checked first",
+          "Only applications that pass a health check are featured."
+        ],
+        [
+          "Episode pipeline",
+          "Capture, captions, soundtrack, cover and copy in one place."
+        ],
+        [
+          "Human review",
+          "Every episode waits for approval."
+        ],
+        [
+          "Public showcase",
+          "A catalog of inspected applications."
+        ]
+      ],
+      "stack": [
+        "Application health checks",
+        "Capture, captions, soundtrack and cover",
+        "Review by a person"
+      ],
+      "image": true
     }
   ]
 }
